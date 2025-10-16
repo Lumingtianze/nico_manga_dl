@@ -1,0 +1,60 @@
+# --- 配置文件模板 (config.toml) ---
+
+# 是否下载并保存 WEBP 格式。
+# 如果 webp 和 jpg 都为 true, 则会为每个章节创建 WEBP 和 JPG 两个子文件夹分别保存。
+# 如果只有一个为 true, 则直接保存在章节文件夹内，不再创建子文件夹。
+# 至少需要启用一种格式，不能都为 false。
+webp = false
+jpg = true
+
+# 图片下载并发限制。
+# 这限制了同时向图片服务器发起下载请求的数量。
+# 设置为 0 表示不限制，将尽可能并发所有请求。
+download_concurrent_limit = 6
+
+# 章节任务并发限制。
+# 这限制了同时处理的漫画章节数量。例如，如果设为 4，程序会同时处理 4 个章节的下载任务。
+# 建议设置为你的 CPU 核心数，以平衡网络和 CPU 负载。
+# 设置为 0 表示不限制。
+task_concurrent_limit = 1
+
+# 你的漫画订阅关键词列表。程序会根据这些关键词搜索漫画。
+subscriptions = [
+    "女装男子はスカートを脱ぎたい！",
+    "可愛原先輩はかわいいがすき！",
+    "ちはるくんは女装をしたくない！",
+    "三咲くんは攻略キャラじゃない"
+]
+
+# --- 守护进程配置 ---
+[daemon]
+# 在守护进程模式下，每次任务执行完毕后的等待时间（秒）。
+# 例如，3600 表示每小时检查一次更新。
+interval_seconds = 86400
+
+# --- 输出/存储配置 ---
+# 你必须选择以下两种存储方式中的一种，并注释掉另一种。
+
+# [选项 1: 本地存储]
+#[output]
+#type = "local"
+# 漫画保存的本地根路径。
+#path = "./downloads"
+
+# # [选项 2: S3/OSS 兼容对象存储]
+# # 注意：要使用此功能，必须在编译时启用 `oss` 特性标志:
+# # cargo build --release --features oss
+# [output]
+# type = "s3"
+# # S3/OSS 的 endpoint 地址。
+# endpoint = "https://s3.your-region.amazonaws.com"
+# # 存储桶 (Bucket) 名称。
+# bucket = "your-manga-bucket"
+# # 区域 (Region)。
+# region = "us-east-1"
+# # 访问密钥 ID。
+# access_key_id = "YOUR_ACCESS_KEY"
+# # 秘密访问密钥。
+# secret_access_key = "YOUR_SECRET_KEY"
+# # (可选) 在存储桶内的基础路径/前缀。所有漫画都会保存在这个路径下。
+# base_path = "manga-collection"

@@ -1,0 +1,59 @@
+[package]
+name = "nico_manga_dl"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# 网络请求客户端
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-webpki-roots"] }
+# 异步运行时
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "sync", "time"] }
+# 强大的异步流处理
+tokio-stream = "0.1"
+# JSON 序列化/反序列化
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+hex = "0.4"
+anyhow = "1.0"
+futures = "0.3"
+chrono = "0.4"
+toml = "0.9"
+
+# 正则表达式处理，用于清理描述文本
+regex = "1"
+# 配合 regex 实现高效的单次初始化
+once_cell = "1"
+
+# 命令行参数解析
+clap = { version = "4.4", features = ["derive"] }
+
+# OSS/S3 支持 (可选功能)
+aws-config = { version = "1.5", optional = true }
+aws-sdk-s3 = { version = "1.23", optional = true }
+
+# 守护进程功能 (仅限 Unix)
+[target.'cfg(unix)'.dependencies]
+daemonize = "0.5"
+
+[features]
+default = []
+# 编译时开关，用于启用 S3/OSS 功能
+oss = ["dep:aws-config", "dep:aws-sdk-s3"]
+
+[profile.release]
+# 开启LTO（链接时优化）
+lto = true
+# 优化级别 "z"，表示最注重代码体积
+opt-level = "z"
+# 将所有代码作为一个编译单元，以实现更好的跨模块优化
+codegen-units = 1
+# panic时直接终止程序，移除栈展开代码
+panic = "abort"
+# 不包含调试信息
+debug = false
+# 剥离符号信息和调试信息
+strip = true
+
+[[bin]]
+name = "nico_manga"
+path = "src/main.rs"
